@@ -10,6 +10,7 @@ if hostname == "nixosLaptop" then
     dofile(hypr .. "/monitors/laptop.lua")
 elseif hostname == "nixosPC" then
     dofile(hypr .. "/monitors/desktop.lua")
+    dofile(hypr .. "/autostart/desktop.lua")
 else
     hl.monitor({ output = "", mode = "highres", position = "auto", scale = 1.0 })
 end

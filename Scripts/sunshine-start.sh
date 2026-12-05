@@ -1,6 +1,21 @@
 #!/run/current-system/sw/bin/bash
 
-set -euo pipefail
+exec >> "$HOME/sunshine-start.log" 2>&1
+
+set -euxo pipefail
+
+# Initialize environment
+export PATH="/run/current-system/sw/bin:$PATH"
+export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+
+echo "Sunshine preparation started: $(date)"
+
+# Locate the running Hyprland instance
+if [[ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
+    export HYPRLAND_INSTANCE_SIGNATURE="$(
+        hyprctl instances -j | jq -er '.[0].instance'
+    )"
+fi
 
 MONITOR="MOONLIGHT"
 
@@ -46,6 +61,12 @@ hyprctl eval "hl.monitor({
 
 sleep 2
 
+# Verify virtual monitor before disabling physical displays
+if ! monitor_exists; then
+    echo "Virtual monitor unavailable. Aborting."
+    exit 1
+fi
+
 # Disable physical monitors
 for monitor in DP-1 DP-2 DP-3; do
     hyprctl eval "hl.monitor({
@@ -56,6 +77,14 @@ done
 
 sleep 1
 
+# Verify physical displays were disabled
+hyprctl monitors -j | jq -e \
+    --arg name "$MONITOR" \
+    'length == 1 and .[0].name == $name' >/dev/null
+
 trap - ERR
 
+hyprctl monitors
+
 echo "Moonlight streaming display ready."
+echo "Sunshine preparation completed: $(date)"

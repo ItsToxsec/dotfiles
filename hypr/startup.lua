@@ -1,5 +1,12 @@
 ---@module 'hl'
 hl.window_rule({
+    name = "brave-workspace",
+    match = {
+        class = "brave",
+    },
+    workspace = "1",
+})
+hl.window_rule({
     name = "terminator-workspace",
     match = {
         class = "terminator",
@@ -23,6 +30,7 @@ hl.on("hyprland.start", function()
         esac
     ]])
     hl.exec_cmd("brave")
+    hl.exec_cmd("terminator")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("qs")
     hl.exec_cmd("mouseless")
