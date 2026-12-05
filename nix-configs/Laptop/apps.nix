@@ -1,5 +1,7 @@
 { inputs, config, pkgs, ... }:
-
+let unstable = import <unstable>
+  { config = {allowUnfree = true; }; };
+in
 {
   # Install firefox.
   programs.firefox.enable = true;

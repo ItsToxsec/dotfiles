@@ -3,10 +3,8 @@ hl.window_rule({
     match = {
         class = "steam",
     },
-    monitor = "DP-1",
-    workspace = "3",
+    workspace = "13",
 })
-
 hl.on("hyprland.start", function()
-    hl.exec_cmd("sh -c 'sleep 15; steam -pipewire -silent'")
+    hl.exec_cmd("steam")
 end)

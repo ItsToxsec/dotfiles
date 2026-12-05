@@ -4,19 +4,38 @@
   services.sunshine = {
     enable = true;
     autoStart = true;
-
-    # Needed for KMS capture on Wayland / Hyprland
     capSysAdmin = true;
-
-    # Let the NixOS Sunshine module open the required ports
     openFirewall = true;
+    settings = {
+      capture = "wlr";
+      output_name = "MOONLIGHT";
+    };
   };
 
-  # Make Sunshine start with the graphical user session.
-  systemd.user.services.sunshine = {
-    wantedBy = [ "graphical-session.target" ];
+  services.avahi = {
+    enable = true;
+    openFirewall = true;
+    publish = {
+      enable = true;
+      userServices = true;
+    };
+  };
 
-    wants = [ "graphical-session.target" ];
-    after = [ "graphical-session.target" ];
+  networking.firewall = {
+    enable = true;
+
+    allowedTCPPorts = [
+      47984
+      47989
+      47990
+      48010
+    ];
+
+    allowedUDPPorts = [
+      5353
+      47998
+      47999
+      48000
+    ];
   };
 }

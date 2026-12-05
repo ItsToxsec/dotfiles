@@ -108,7 +108,7 @@ environment.systemPackages = with pkgs; [
     python313Packages.west
     qemu_kvm
     qmk
-    unstable.quickshell
+    quickshell
     retroarch
     rofi
     #ruby_4_0

@@ -1,4 +1,11 @@
 ---@module 'hl'
+hl.window_rule({
+    name = "terminator-workspace",
+    match = {
+        class = "terminator",
+    },
+    workspace = "2",
+})
 hl.on("hyprland.start", function()
     hl.exec_cmd("lxqt-policykit-agent")
     hl.exec_cmd("systemctl --user start sunshine.service")
