@@ -5,13 +5,6 @@ hl.monitor({
     scale    = 1.33,
 })
 
-hl.monitor({
-    output   = "DP-1",
-    mode     = "3440x1440@240",
-    position = "0x0",
-    scale    = 1.0,
-})
-
 hl.config({
     xwayland = {
         force_zero_scaling = true,

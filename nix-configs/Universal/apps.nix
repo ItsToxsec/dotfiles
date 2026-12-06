@@ -5,6 +5,8 @@ in
 {
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.segger-jlink.acceptLicense = true;
+
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
@@ -18,7 +20,6 @@ environment.systemPackages = with pkgs; [
     brightnessctl
     btop
     cargo
-    #unstable.cisco-packet-tracer_9
     #davinci-resolve
     deskflow
     dfu-programmer
@@ -32,6 +33,7 @@ environment.systemPackages = with pkgs; [
     fastfetch 
     fdupes
     feh
+    ffmpeg
     filezilla
     firefox
     fprintd
@@ -58,14 +60,9 @@ environment.systemPackages = with pkgs; [
     gvfs
     home-manager
     htop
-    unstable.hypridle
-    unstable.hyprlock
-    unstable.hyprland
-    unstable.hyprshade
-    unstable.hyprpaper
     imagemagick
     kdePackages.sddm
-    #kicad
+    kicad
     krita
     libreoffice-fresh
     libsecret
@@ -82,12 +79,12 @@ environment.systemPackages = with pkgs; [
     mousepad
     netcat
     networkmanagerapplet
-    unstable.neovim
     nfs-utils
     ninja
     nitrogen
     nodejs_24
     npins
+    nrfutil
     oh-my-zsh
     openvpn
     orca-slicer
@@ -108,7 +105,7 @@ environment.systemPackages = with pkgs; [
     python313Packages.west
     qemu_kvm
     qmk
-    quickshell
+    unstable.quickshell
     retroarch
     rofi
     #ruby_4_0
@@ -138,7 +135,6 @@ environment.systemPackages = with pkgs; [
     virtiofsd
     virtualenv
     #vmware-workstation
-    unstable.vscode
     waybar
     wget
     wine
@@ -157,5 +153,25 @@ environment.systemPackages = with pkgs; [
     zsh
     pkgsCross.avr.buildPackages.gcc
     gcc-arm-embedded
+    # Unstable
+    #unstable.cisco-packet-tracer_9
+    unstable.freecad
+    unstable.hypridle
+    unstable.hyprlock
+    unstable.hyprland
+    unstable.hyprshade
+    unstable.hyprpaper
+    unstable.neovim
+    unstable.quickshell
+    unstable.vscode
   ];
+  programs.nix-ld = {
+    enable = true;
+
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib
+      zlib
+      openssl
+    ];
+  };
 }
