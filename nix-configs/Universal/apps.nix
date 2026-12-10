@@ -84,7 +84,7 @@ environment.systemPackages = with pkgs; [
     nitrogen
     nodejs_24
     npins
-    nrfutil
+    #nrfutil
     oh-my-zsh
     openvpn
     orca-slicer
