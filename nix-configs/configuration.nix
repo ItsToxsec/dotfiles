@@ -21,6 +21,7 @@ in
       #./Universal/power.nix
       ./Universal/setup.nix
       ./Universal/sddm.nix
+      ./Universal/teamspeak.nix
       ./Universal/wireshark.nix
       #./Universal/affinity.nix
     ];

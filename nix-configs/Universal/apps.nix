@@ -81,7 +81,6 @@ environment.systemPackages = with pkgs; [
     networkmanagerapplet
     nfs-utils
     ninja
-    nitrogen
     nodejs_24
     npins
     #nrfutil
@@ -105,7 +104,6 @@ environment.systemPackages = with pkgs; [
     python313Packages.west
     qemu_kvm
     qmk
-    quickshell
     retroarch
     rofi
     #ruby_4_0
@@ -117,7 +115,7 @@ environment.systemPackages = with pkgs; [
     steam
     swtpm
     tailscale
-    teamspeak6-client
+    unstable.teamspeak6-client
     terminator
     thunar
     thunar-volman
