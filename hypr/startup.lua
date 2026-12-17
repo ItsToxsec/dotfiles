@@ -2,7 +2,7 @@
 hl.window_rule({
     name = "brave-workspace",
     match = {
-        class = "brave",
+        class = "brave-browser",
     },
     workspace = "1",
 })
