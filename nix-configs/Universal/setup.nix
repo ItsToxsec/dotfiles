@@ -49,6 +49,7 @@
         channel-update = "sudo nix-channel --update";
         nshell = ''f() { nix-shell "$HOME/dotfiles/nix-configs/Universal/shells/$1.nix"; }; f'';
         tarzip = "tar -xf $1";
+        tsupdate = ''(cd "$HOME/dotfiles/flakes/teamspeak" && nix flake update && nix build)'';
       };
       ohMyZsh = {
         enable = true;

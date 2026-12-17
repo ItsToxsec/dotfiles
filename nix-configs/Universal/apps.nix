@@ -25,7 +25,7 @@ environment.systemPackages = with pkgs; [
     deskflow
     dfu-programmer
     dfu-util
-    discord
+    #discord
     distrobox
     docker
     dos2unix
@@ -117,7 +117,7 @@ environment.systemPackages = with pkgs; [
     steam
     swtpm
     tailscale
-    unstable.teamspeak6-client
+    #unstable.teamspeak6-client
     terminator
     thunar
     thunar-volman
