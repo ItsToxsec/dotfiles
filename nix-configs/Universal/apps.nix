@@ -20,11 +20,12 @@ environment.systemPackages = with pkgs; [
     brightnessctl
     btop
     cargo
+    chirp
     #davinci-resolve
     deskflow
     dfu-programmer
     dfu-util
-    discord
+    #discord
     distrobox
     docker
     dos2unix
@@ -61,6 +62,7 @@ environment.systemPackages = with pkgs; [
     home-manager
     htop
     imagemagick
+    kdePackages.dolphin
     kdePackages.sddm
     kicad
     krita
@@ -133,6 +135,7 @@ environment.systemPackages = with pkgs; [
     virt-manager
     virtiofsd
     virtualenv
+    vlc
     #vmware-workstation
     waybar
     wget

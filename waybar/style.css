@@ -1,211 +1,134 @@
+@import 'palette.css';
+
 * {
-    /* `otf-font-awesome` is required to be installed for icons */
     font-family:
-        'CaskaydiaCove Nerd Font Mono', FontAwesome, Roboto, Helvetica, Arial,
-        sans-serif;
-    font-size: 14px;
-    border-radius: 4px;
-    background-color: transparent;
+        'CaskaydiaCove Nerd Font Mono', 'JetBrainsMono Nerd Font', monospace;
+    font-size: 12px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
 }
 
 window#waybar {
-    color: #0076ed;
-    transition-duration: 0.5s;
-    border-radius: 0;
+    background-color: @background;
+    color: @foreground;
+}
+.modules-left,
+.modules-center,
+.modules-right,
+#workspaces {
+    background: transparent;
 }
 
-window#waybar.hidden {
-    opacity: 0.2;
-}
-
-/*
-window#waybar.empty {
-    background-color: transparent;
-}
-window#waybar.solo {
-    background-color: #FFFFFF;
-}
-*/
-
-window#waybar.termite {
-    background-color: #3f3f3f;
-}
-
-window#waybar.chromium {
-    background-color: #000000;
-    border: none;
-}
-
-button {
-    /* Use box-shadow instead of border so the text isn't offset */
-    box-shadow: inset 0 -3px transparent;
-    /* Avoid rounded borders under each button name */
-    border: none;
-    border-radius: 0;
-}
-
-/* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
-button:hover {
-    background: inherit;
-    box-shadow: inset 0 -3px #ffffff;
+#workspaces button,
+#custom-launcher,
+#clock,
+#wireplumber,
+#network,
+#cpu,
+#memory,
+#custom-cpu-temp,
+#custom-gpu-temp,
+#custom-gpu-usage,
+#custom-display,
+#custom-battery,
+#custom-power {
+    color: @foreground;
+    background-color: @module_bg;
+    border-radius: 4px;
+    margin: 2px 1px;
+    padding: 0 6px;
+    transition:
+        color 150ms ease-in-out,
+        background-color 150ms ease-in-out;
 }
 
 #workspaces button {
-    padding: 0 0.4em;
-    background-color: rgba(36, 36, 36, 0.6);
-    color: #0076ed;
-    border-radius: 5px;
-    margin: 2px;
+    padding: 0 5px;
+    min-width: 18px;
+    font-weight: normal;
+}
+#workspaces button label {
+    color: inherit;
+}
+#workspaces button.empty {
+    color: @muted;
+}
+#workspaces button.visible {
+    color: @foreground;
 }
 
-#workspaces button:hover {
-    background: rgba(36, 36, 36, 0.8);
+/* Hover highlights all widgets with the same accent. */
+#workspaces button:hover,
+#custom-launcher:hover,
+#clock:hover,
+#wireplumber:hover,
+#network:hover,
+#cpu:hover,
+#memory:hover,
+#custom-cpu-temp:hover,
+#custom-gpu-temp:hover,
+#custom-gpu-usage:hover,
+#custom-display:hover,
+#custom-battery:hover,
+#custom-power:hover {
+    color: @active;
+    background-color: @hover_bg;
 }
 
+/* Active workspace stays pink, even when it's empty or not hovered. */
+#workspaces button.active,
 #workspaces button.focused {
-    background-color: transparent;
-    box-shadow: inset 0 -3px #ffffff;
+    color: @active;
 }
-
 #workspaces button.urgent {
-    background-color: #eb4d4b;
+    color: @urgent;
 }
 
-#mode {
-    background-color: #64727d;
-    border-bottom: 3px solid #ffffff;
+#wireplumber.muted,
+#network.disconnected,
+#custom-gpu-temp.unavailable,
+#custom-gpu-usage.unavailable,
+#custom-cpu-temp.unavailable {
+    color: @muted;
+}
+#custom-battery.warning {
+    color: @active;
+}
+#custom-battery.critical,
+#custom-cpu-temp.critical,
+#custom-gpu-temp.critical {
+    color: @urgent;
 }
 
-#clock,
-#battery,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#backlight,
-#network,
-#custom-pipewire,
-#pulseaudio,
-#wireplumber,
-#custom-media,
-#tray,
-#mode,
-#idle_inhibitor,
-#scratchpad,
-#mpd,
-#custom-gputemp {
-    padding: 0 10px;
-    margin: 2px 3px;
-    color: #0076ed;
-    background-color: #242424;
+tooltip {
+    color: @foreground;
+    background: @background;
+    border: 1px solid @foreground;
+    border-radius: 5px;
+}
+tooltip label {
+    color: @foreground;
 }
 
-#window,
-#workspaces {
-    margin: 0px 10px;
-    padding: 0;
-    /* background-color: #242424; */
+window#waybar.compact * {
+    font-size: 11px;
 }
-
-#workspaces button.active {
-    background-color: #242424;
-}
-
-/* If workspaces is the leftmost module, omit left margin */
-.modules-left > widget:first-child > #workspaces {
-    margin-left: 0;
-}
-
-/* If workspaces is the rightmost module, omit right margin */
-.modules-right > widget:last-child > #workspaces {
-    margin-right: 0;
-}
-
-#battery {
-    color: #0076ed;
-}
-
-#battery.charging,
-#battery.plugged {
-    color: #0076ed;
-}
-
-@keyframes blink {
-    to {
-        color: #0076ed;
-    }
-}
-
-#battery.critical:not(.charging) {
-    color: #0076ed;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
-
-#cpu {
-    color: #0076ed;
-}
-
-#pulseaudio {
-    color: #0076ed;
-}
-
-#pulseaudio.muted {
-    color: #0076ed;
-}
-
-#wireplumber {
-    color: #0076ed;
-}
-
-#custom-media {
-    color: #0076ed;
-    min-width: 100px;
-}
-
-#tray > .passive {
-    -gtk-icon-effect: dim;
-}
-
-#tray > .needs-attention {
-    -gtk-icon-effect: highlight;
-}
-
-#idle_inhibitor.activated {
-    color: #0076ed;
-}
-
-#mpd {
-    color: #0076ed;
-}
-
-#language {
-    background: #00b093;
-    color: #740864;
-    padding: 0 5px;
-    margin: 0 5px;
-    min-width: 16px;
-}
-
-#keyboard-state {
-    background: #97e1ad;
-    color: #000000;
-    padding: 0 0px;
-    margin: 0 5px;
-    min-width: 16px;
-}
-
-#keyboard-state > label {
-    padding: 0 5px;
-}
-
-#keyboard-state > label.locked {
-    background: rgba(0, 0, 0, 0.2);
-}
-
-#scratchpad {
-    background: rgba(0, 0, 0, 0.2);
+window#waybar.compact #workspaces button,
+window#waybar.compact #custom-launcher,
+window#waybar.compact #clock,
+window#waybar.compact #wireplumber,
+window#waybar.compact #network,
+window#waybar.compact #cpu,
+window#waybar.compact #memory,
+window#waybar.compact #custom-cpu-temp,
+window#waybar.compact #custom-gpu-temp,
+window#waybar.compact #custom-gpu-usage,
+window#waybar.compact #custom-display,
+window#waybar.compact #custom-battery,
+window#waybar.compact #custom-power {
+    padding: 0 3px;
+    margin: 2px 1px;
 }
