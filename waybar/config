@@ -1,205 +1,327 @@
-{   //
-    // "layer": "top", // Waybar at top layer
-    // "position": "bottom", // Waybar position (top|bottom|left|right)
-    "height": 30, // Waybar height (to be removed for auto height)
-    // "width": 1280, // Waybar width
-    "spacing": 6, // Gaps between modules (4px)
-    // Choose the order of the modules
-    "modules-left": ["hyprland/workspaces"],
-    "modules-right": ["custom/pipewire", "pulseaudio","network", "cpu", "custom/gpu-temp", "custom/gpu-usage", "memory", "temperature", "backlight", "battery", "clock"],
-    // Modules configuration
-    // "sway/workspaces": {
-    //	"spacing": 4,
-    //     "disable-scroll": true,
-    //     "all-outputs": true,
-    //     "format": "{name}: {icon}",
-    //     "format-icons": {
-    //         "1": "",
-    //         "2": "",
-    //         "3": "",
-    //         "4": "",
-    //         "5": "",
-    //         "urgent": "",gpu
-    //         "focused": "",
-    //         "default": ""
-    //     }
-    // },
-    "wireplumber": {
-        "format": "{volume}%",
-        "format-muted": ""
+[
+  {
+    "name": "full",
+    "layer": "top",
+    "position": "top",
+    "height": 26,
+    "spacing": 2,
+    "exclusive": true,
+    "fixed-center": true,
+    "modules-left": [
+      "custom/launcher",
+      "hyprland/workspaces"
+    ],
+    "modules-center": [
+      "clock"
+    ],
+    "modules-right": [
+      "wireplumber",
+      "cpu",
+      "custom/gpu-temp",
+      "custom/gpu-usage",
+      "memory",
+      "custom/cpu-temp",
+      "network",
+      "custom/display",
+      "custom/battery",
+      "custom/power"
+    ],
+    "custom/launcher": {
+      "format": "󰀻",
+      "tooltip-format": "Applications (Alt+D)",
+      "on-click": "wofi --show drun"
     },
-
-    "custom/pipewire": {
-        "format": "{icon}",
-        "return-type": "json",
-        "signal": 8,
-        "interval": "once",
-        "format-icons": {
-            "mute": "",
-            "default": [""],
-        },
-        "on-click-right": "pavucontrol",
-        "exec": "pw-volume status"
-    },
-    "keyboard-state": {
-        "numlock": true,
-        "capslock": true,
-        "format": "{name} {icon}",
-        "format-icons": {
-            "locked": "",
-            "unlocked": ""
-        }
-    },
-    "sway/mode": {
-        "format": "<span style=\"italic\">{}</span>"
-    },
-    "sway/scratchpad": {
-        "format": "{icon} {count}",
-        "show-empty": false,
-        "format-icons": ["", ""],
-        "tooltip": true,
-        "tooltip-format": "{app}: {title}"
-    },
-    "mpd": {
-        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
-        "format-disconnected": "Disconnected ",
-        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
-        "unknown-tag": "N/A",
-        "interval": 2,
-        "consume-icons": {
-            "on": " "
-        },
-        "random-icons": {
-            "off": "<span color=\"#f53c3c\"></span> ",
-            "on": " "
-        },
-        "repeat-icons": {
-            "on": " "
-        },
-        "single-icons": {
-            "on": "1 "
-        },
-        "state-icons": {
-            "paused": "",
-            "playing": ""
-        },
-        "tooltip-format": "MPD (connected)",
-        "tooltip-format-disconnected": "MPD (disconnected)"
-    },
-    "idle_inhibitor": {
-        "format": "{icon}",
-        "format-icons": {
-            "activated": "",
-            "deactivated": ""
-        }
-    },
-    "tray": {
-        // "icon-size": 21,
-        "spacing": 10
+    "hyprland/workspaces": {
+      "all-outputs": true,
+      "sort-by": "number",
+      "show-special": false,
+      "ignore-workspaces": [
+        "^(?!(?:[1-9]|1[0-9]|110)$).*$"
+      ],
+      "format": "{icon}",
+      "format-icons": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "0",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "110": "110"
+      },
+      "move-to-monitor": false,
+      "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+      "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
     },
     "clock": {
-        // "timezone": "America/New_York",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "format-alt" : "{:%Y-%m-%d}"
+      "format": "{:%a %d %b %H:%M}",
+      "interval": 10,
+      "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "wireplumber": {
+      "format": "{icon} {volume}%",
+      "format-muted": "󰖁 {volume}%",
+      "format-icons": [
+        "󰕿",
+        "󰖀",
+        "󰕾"
+      ],
+      "scroll-step": 5,
+      "max-volume": 100,
+      "on-click": "pavucontrol",
+      "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+      "tooltip-format": "{node_name}"
     },
     "cpu": {
-        "format": "{usage}% ",
-        "format-alt": "{avg_frequency} GHz",
-        "tooltip": false
+      "format": " {usage}%",
+      "interval": 3,
+      "on-click": "terminator -x btop"
     },
     "memory": {
-        "format": "{}% "
-    },
-    "temperature": {
-        // "thermal-zone": 2,
-        "hwmon-path": "/sys/class/hwmon/hwmon4/temp1_input",
-        "critical-threshold": 90,
-        // "format-critical": "{temperatureC}°C {icon}",
-        "format": "{temperatureC}°C {icon}",
-        "format-icons": [""]
-    },
-    "backlight": {
-        // "device": "acpi_video1",
-        "format": "{percent}% {icon}",
-        "format-icons": ["", "", "", "", "", "", "", "", ""]
-    },
-    "battery": {
-        "states": {
-            // "good": 95,
-            "warning": 30,
-            "critical": 15
-        },
-        "format": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
-        "format-plugged": "{capacity}% ",
-        "format-alt": "{time} {icon}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
-        "format-icons": ["", "", "", "", ""]
-    },
-    "battery#bat2": {
-        "bat": "BAT2"
-    },
-    "memory": {
-	"interval": 30,
-	"format": "{}% ",
-	"max-length": 10
+      "format": " {percentage}%",
+      "interval": 3,
+      "tooltip-format": "RAM: {used:0.1f} GiB / {total:0.1f} GiB",
+      "on-click": "terminator -x btop"
     },
     "network": {
-        // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format-wifi": "{essid} ({signalStrength}%) ",
-        "format-ethernet": "{ipaddr}/{cidr} ",
-        "tooltip-format": "{ifname} via {gwaddr} ",
-        "format-linked": "{ifname} (No IP) ",
-        "format-disconnected": "Disconnected ⚠",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+      "format-wifi": " {signalStrength}%",
+      "format-ethernet": "󰈀",
+      "format-linked": "󰈀 !",
+      "format-disconnected": "󰖪",
+      "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}: {ipaddr}/{cidr}",
+      "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+      "on-click": "terminator -x nmtui",
+      "on-click-right": "nm-connection-editor",
+      "interval": 5
     },
-    "pulseaudio": {
-        // "scroll-step": 1, // %, can be a float
-        "format": "VOL {volume}%",
-        "format-bluetooth": "{volume}% {icon} {format_source}",
-        "format-bluetooth-muted": "{format_source}",
-        "format-muted": "muted",
-        "format-source": "",
-        "format-source-muted": "mic muted",
-        "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": ["", "", ""]
-        },
-        "on-click": "pavucontrol",
-        "on-click-right": "pavucontrol"
+    "custom/cpu-temp": {
+      "exec": "python3 \"$HOME/.config/waybar/scripts/status.py\" cpu",
+      "return-type": "json",
+      "interval": 3,
+      "format": "{}",
+      "hide-empty-text": true,
+      "escape": true,
+      "on-click": "terminator -x btop"
     },
-    "custom/media": {
-        "format": "{icon} {}",
-        "return-type": "json",
-        "max-length": 40,
-        "format-icons": {
-            "spotify": "",
-            "default": "🎜"
-        },
-        "escape": true,
-        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
-        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
+    "custom/gpu-temp": {
+      "exec": "python3 \"$HOME/.config/waybar/scripts/status.py\" gpu-temp",
+      "return-type": "json",
+      "interval": 3,
+      "format": "{}",
+      "hide-empty-text": true,
+      "escape": true
     },
-	"custom/gputemp": {
-        // "thermal-zone": 2,
-        "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
-        "critical-threshold": 90,
-        // "format-critical": "{temperatureC}°C {icon}",
-        "format": "{temperatureC}°C {icon}",
-        "format-icons": [""]
-	},
     "custom/gpu-usage": {
-        "format": "{} {icon}",
-        "exec": "gpu-usage-waybar",
-        "return-type": "json",
-        "format-icons": "󰾲",
-        "on-click": "ghostty -e nvtop",
-    }
-}
-
+      "exec": "python3 \"$HOME/.config/waybar/scripts/status.py\" gpu-usage",
+      "return-type": "json",
+      "interval": 3,
+      "format": "{}",
+      "hide-empty-text": true,
+      "escape": true
+    },
+    "custom/display": {
+      "exec": "python3 \"$HOME/.config/waybar/scripts/status.py\" display",
+      "return-type": "json",
+      "interval": 2,
+      "format": "{}",
+      "hide-empty-text": true,
+      "escape": true,
+      "on-click": "bash \"$HOME/.config/waybar/scripts/menu.sh\" display",
+      "on-scroll-up": "bash \"$HOME/.config/waybar/scripts/menu.sh\" brightness-up",
+      "on-scroll-down": "bash \"$HOME/.config/waybar/scripts/menu.sh\" brightness-down"
+    },
+    "custom/battery": {
+      "exec": "python3 \"$HOME/.config/waybar/scripts/status.py\" battery",
+      "return-type": "json",
+      "interval": 5,
+      "format": "{}",
+      "hide-empty-text": true,
+      "escape": true,
+      "on-click": "bash \"$HOME/.config/waybar/scripts/menu.sh\" profiles"
+    },
+    "custom/power": {
+      "format": "",
+      "tooltip-format": "Power options",
+      "on-click": "bash \"$HOME/.config/waybar/scripts/menu.sh\" power",
+      "on-click-right": "bash \"$HOME/.config/waybar/scripts/menu.sh\" profiles"
+    },
+    "output": [
+      "!DP-2",
+      "*"
+    ]
+  },
+  {
+    "name": "compact",
+    "layer": "top",
+    "position": "top",
+    "height": 26,
+    "spacing": 1,
+    "exclusive": true,
+    "fixed-center": true,
+    "modules-left": [
+      "custom/launcher",
+      "hyprland/workspaces"
+    ],
+    "modules-center": [
+      "clock"
+    ],
+    "modules-right": [
+      "wireplumber",
+      "cpu",
+      "custom/gpu-temp",
+      "custom/gpu-usage",
+      "memory",
+      "custom/cpu-temp",
+      "network",
+      "custom/display",
+      "custom/battery",
+      "custom/power"
+    ],
+    "custom/launcher": {
+      "format": "󰀻",
+      "tooltip-format": "Applications (Alt+D)",
+      "on-click": "wofi --show drun"
+    },
+    "hyprland/workspaces": {
+      "all-outputs": false,
+      "sort-by": "number",
+      "show-special": false,
+      "ignore-workspaces": [
+        "^(?!(?:[1-9]|1[0-9]|110)$).*$"
+      ],
+      "format": "{icon}",
+      "format-icons": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "0",
+        "11": "11",
+        "12": "12",
+        "13": "13",
+        "14": "14",
+        "15": "15",
+        "16": "16",
+        "17": "17",
+        "18": "18",
+        "19": "19",
+        "110": "110"
+      },
+      "move-to-monitor": false,
+      "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+      "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
+    },
+    "clock": {
+      "format": "{:%a %H:%M}",
+      "interval": 10,
+      "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "wireplumber": {
+      "format": "{icon} {volume}%",
+      "format-muted": "󰖁 {volume}%",
+      "format-icons": [
+        "󰕿",
+        "󰖀",
+        "󰕾"
+      ],
+      "scroll-step": 5,
+      "max-volume": 100,
+      "on-click": "pavucontrol",
+      "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+      "tooltip-format": "{node_name}"
+    },
+    "cpu": {
+      "format": " {usage}%",
+      "interval": 3,
+      "on-click": "terminator -x btop"
+    },
+    "memory": {
+      "format": " {percentage}%",
+      "interval": 3,
+      "tooltip-format": "RAM: {used:0.1f} GiB / {total:0.1f} GiB",
+      "on-click": "terminator -x btop"
+    },
+    "network": {
+      "format-wifi": " {signalStrength}%",
+      "format-ethernet": "󰈀",
+      "format-linked": "󰈀 !",
+      "format-disconnected": "󰖪",
+      "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}: {ipaddr}/{cidr}",
+      "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+      "on-click": "terminator -x nmtui",
+      "on-click-right": "nm-connection-editor",
+      "interval": 5
+    },
+    "custom/cpu-temp": {
+      "exec": "python3 \"$HOME/.config/waybar/scripts/status.py\" cpu",
+      "return-type": "json",
+      "interval": 3,
+      "format": "{}",
+      "hide-empty-text": true,
+      "escape": true,
+      "on-click": "terminator -x btop"
+    },
+    "custom/gpu-temp": {
+      "exec": "python3 \"$HOME/.config/waybar/scripts/status.py\" gpu-temp",
+      "return-type": "json",
+      "interval": 3,
+      "format": "{}",
+      "hide-empty-text": true,
+      "escape": true
+    },
+    "custom/gpu-usage": {
+      "exec": "python3 \"$HOME/.config/waybar/scripts/status.py\" gpu-usage",
+      "return-type": "json",
+      "interval": 3,
+      "format": "{}",
+      "hide-empty-text": true,
+      "escape": true
+    },
+    "custom/display": {
+      "exec": "python3 \"$HOME/.config/waybar/scripts/status.py\" display",
+      "return-type": "json",
+      "interval": 2,
+      "format": "{}",
+      "hide-empty-text": true,
+      "escape": true,
+      "on-click": "bash \"$HOME/.config/waybar/scripts/menu.sh\" display",
+      "on-scroll-up": "bash \"$HOME/.config/waybar/scripts/menu.sh\" brightness-up",
+      "on-scroll-down": "bash \"$HOME/.config/waybar/scripts/menu.sh\" brightness-down"
+    },
+    "custom/battery": {
+      "exec": "python3 \"$HOME/.config/waybar/scripts/status.py\" battery",
+      "return-type": "json",
+      "interval": 5,
+      "format": "{}",
+      "hide-empty-text": true,
+      "escape": true,
+      "on-click": "bash \"$HOME/.config/waybar/scripts/menu.sh\" profiles"
+    },
+    "custom/power": {
+      "format": "",
+      "tooltip-format": "Power options",
+      "on-click": "bash \"$HOME/.config/waybar/scripts/menu.sh\" power",
+      "on-click-right": "bash \"$HOME/.config/waybar/scripts/menu.sh\" profiles"
+    },
+    "output": [
+      "DP-2"
+    ]
+  }
+]

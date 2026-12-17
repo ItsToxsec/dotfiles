@@ -1,0 +1,9 @@
+@define-color foreground #0076ed;
+@define-color background #000000;
+@define-color surface #000000;
+@define-color active #f75093;
+@define-color urgent #eb4d4b;
+
+@define-color muted alpha(@foreground, 0.5);
+@define-color module_bg @background;
+@define-color hover_bg @background;

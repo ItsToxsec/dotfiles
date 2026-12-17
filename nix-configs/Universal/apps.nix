@@ -20,6 +20,7 @@ environment.systemPackages = with pkgs; [
     brightnessctl
     btop
     cargo
+    chirp
     #davinci-resolve
     deskflow
     dfu-programmer
@@ -61,6 +62,7 @@ environment.systemPackages = with pkgs; [
     home-manager
     htop
     imagemagick
+    kdePackages.dolphin
     kdePackages.sddm
     kicad
     krita
@@ -81,7 +83,6 @@ environment.systemPackages = with pkgs; [
     networkmanagerapplet
     nfs-utils
     ninja
-    nitrogen
     nodejs_24
     npins
     nrfutil
@@ -134,6 +135,7 @@ environment.systemPackages = with pkgs; [
     virt-manager
     virtiofsd
     virtualenv
+    vlc
     #vmware-workstation
     waybar
     wget
