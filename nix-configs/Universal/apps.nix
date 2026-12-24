@@ -85,7 +85,7 @@ environment.systemPackages = with pkgs; [
     ninja
     nodejs_24
     npins
-    #nrfutil
+    nrfutil
     oh-my-zsh
     openvpn
     orca-slicer
