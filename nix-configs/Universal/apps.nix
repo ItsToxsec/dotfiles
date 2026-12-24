@@ -106,6 +106,7 @@ environment.systemPackages = with pkgs; [
     python313Packages.west
     qemu_kvm
     qmk
+    quickshell
     retroarch
     rofi
     #ruby_4_0
@@ -163,7 +164,7 @@ environment.systemPackages = with pkgs; [
     unstable.hyprshade
     unstable.hyprpaper
     unstable.neovim
-    unstable.quickshell
+    #unstable.quickshell
     unstable.vscode
   ];
   programs.nix-ld = {
